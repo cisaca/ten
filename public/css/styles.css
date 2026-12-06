@@ -1,23 +1,31 @@
-/* ============ Paleta "Deep Ocean" ============ */
+/* ============ Paleta "Deep Black / Slate" ============
+   Deep Black    #06141B
+   Midnight Navy #11212D
+   Blue Slate    #253745
+   Muted Indigo  #4A506A
+   Silver Sage   #9BABAB
+   Soft Concrete #CCDCDF
+*/
 :root {
-  --navy: #102a43;
-  --blue: #3e7cb1;
-  --blue-btn: #2f6798;
-  --ice: #e6f1f5;
+  --deep: #06141b;
+  --navy: #11212d;
+  --blue: #4a506a;
+  --blue-btn: #253745;
+  --ice: #ccdcdf;
   --white: #ffffff;
 
-  --border: #d5e3ea;
-  --input-border: #9fb3c8;
-  --text-2: #334e68;
-  --muted: #486581;
-  --img-bg: #f0f6f9;
+  --border: #9babab;
+  --input-border: #4a506a;
+  --text-2: #253745;
+  --muted: #4a506a;
+  --img-bg: #e4edef;
 
   --green: #17703e;
   --green-bg: #e3f4ea;
   --amber: #8a5a00;
   --amber-bg: #fff3d6;
-  --gray: #52606d;
-  --gray-bg: #e4e7eb;
+  --gray: #4a506a;
+  --gray-bg: #dde6e8;
   --red: #9b1c1c;
   --red-bg: #fde8e8;
 
@@ -390,7 +398,7 @@ textarea {
 }
 
 .card:hover {
-  box-shadow: 0 6px 18px rgba(16, 42, 67, 0.12);
+  box-shadow: 0 6px 18px rgba(6, 20, 27, 0.18);
   transform: translateY(-2px);
 }
 
@@ -805,7 +813,7 @@ textarea {
 
 /* ============ Pie de página ============ */
 .site-footer {
-  background: var(--navy);
+  background: var(--deep);
   color: var(--ice);
 }
 
@@ -832,7 +840,7 @@ textarea {
 .footer-brand span {
   font-size: 14px;
   line-height: 1.5;
-  color: #bcccdc;
+  color: #9babab;
 }
 
 .footer-links {
@@ -851,11 +859,11 @@ textarea {
 }
 
 .footer-copy {
-  border-top: 1px solid #243b53;
+  border-top: 1px solid #253745;
   padding: 16px 24px;
   text-align: center;
   font-size: 13px;
-  color: #bcccdc;
+  color: #9babab;
 }
 
 /* ============ Panel de administración ============ */
@@ -1156,4 +1164,147 @@ table.table {
   .price {
     font-size: 32px;
   }
+}
+
+/* ============ Fondo con flores color arena ============
+   Solo decora el fondo: no cambia botones ni tarjetas.
+   Para quitarlo, borra este bloque completo. */
+body {
+  background-color: var(--ice);
+  background-image:
+    url('/img/ramo-derecha.svg'),
+    url('/img/ramo-izquierda.svg'),
+    url('/img/ramo-derecha.svg'),
+    url('/img/flores-fondo.svg');
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  background-position:
+    right top 100px,
+    left top 760px,
+    right bottom 140px,
+    left top;
+  background-size: 380px auto, 300px auto, 280px auto, 300px auto;
+}
+
+/* En el panel de administración el fondo queda liso. */
+body:has(.admin-bar),
+body:has(.login-wrap) {
+  background-image: none;
+}
+
+@media (max-width: 700px) {
+  body {
+    background-position:
+      right -12px top 215px,
+      left -20px top 1000px,
+      right -10px bottom 190px,
+      left top;
+    background-size: 150px auto, 130px auto, 130px auto, 240px auto;
+  }
+}
+
+/* ============ Galería: fotos automáticas y zoom ============ */
+.gallery-live {
+  position: relative;
+  cursor: zoom-in;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+
+.gal-btn {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(6, 20, 27, 0.65);
+  color: #fff;
+  font: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.gal-prev,
+.gal-next,
+.gal-zoom,
+.gal-play {
+  position: absolute;
+}
+
+.gal-prev,
+.gal-next {
+  top: calc(50% - 22px);
+}
+
+.gal-prev {
+  left: 12px;
+}
+
+.gal-next {
+  right: 12px;
+}
+
+.gal-zoom {
+  top: 12px;
+  right: 12px;
+}
+
+.gal-play {
+  bottom: 12px;
+  right: 12px;
+  font-size: 13px;
+}
+
+.gal-count {
+  position: absolute;
+  bottom: 18px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(6, 20, 27, 0.65);
+  color: #fff;
+  font-size: 13px;
+}
+
+.viewer {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--deep);
+  overflow: hidden;
+}
+
+.viewer-stage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  cursor: zoom-in;
+}
+
+.viewer-stage.zoomed {
+  cursor: grab;
+}
+
+.viewer-img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.viewer-bar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  gap: 8px;
 }
